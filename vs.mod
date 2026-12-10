@@ -4,4 +4,4 @@ version = "0.1.0"
 vertex = "0.1"
 
 [dependencies]
-objc = { path = "../objc" }
+objc = { git = "https://github.com/vertex-language/objc" }

@@ -4,4 +4,5 @@ version = 1
 [[package]]
 name = "objc"
 version = "0.1.0"
-source = "path+/Users/cloud/Desktop/workspace1/objc"
+source = "git+https://github.com/vertex-language/objc#863308393efa7cb0d0daec57868ef750cf479408"
+checksum = "sha256:3d581685e71a5084104cb8da2dc4c55c8ff810cf5c003fd1e892978651d6d07e"
