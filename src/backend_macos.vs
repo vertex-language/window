@@ -37,6 +37,7 @@ import {
     NS_WINDOW_STYLE_BORDERLESS, NS_WINDOW_STYLE_TITLED, NS_WINDOW_STYLE_CLOSABLE,
     NS_WINDOW_STYLE_MINIATURIZABLE, NS_WINDOW_STYLE_RESIZABLE, NS_WINDOW_STYLE_FULLSCREEN,
     NS_EVENT_APPLICATION_DEFINED, NS_EVENT_KEY_DOWN,
+    NS_EVENT_LEFT_MOUSE_DOWN, NS_EVENT_RIGHT_MOUSE_DRAGGED, NS_EVENT_OTHER_MOUSE_DOWN, NS_EVENT_OTHER_MOUSE_DRAGGED,
     NS_EVENT_MOD_SHIFT, NS_EVENT_MOD_CONTROL, NS_EVENT_MOD_OPTION, NS_EVENT_MOD_COMMAND,
     NS_EVENT_MOD_CAPS_LOCK,
     NS_EVENT_PHASE_BEGAN, NS_EVENT_PHASE_MAY_BEGIN, NS_EVENT_PHASE_ENDED, NS_EVENT_PHASE_CANCELLED,
@@ -729,10 +730,20 @@ func buttonOf(e: &Retained<NSEvent>) -> MouseButton {
     }
 }
 
+/// Whether `e` is a mouse button, move or drag event (`LeftMouseDown`
+/// through `RightMouseDragged`, `OtherMouseDown` through `OtherMouseDragged`):
+/// the only pointer events AppKit lets `subtype` be read from. Enter, exit
+/// and scroll events throw `NSInternalInconsistencyException` instead.
+@cfg(target_os = "macos")
+func hasMouseSubtype(e: &Retained<NSEvent>) -> bool {
+    let t = NSEvent.eventType(e)
+    (t >= NS_EVENT_LEFT_MOUSE_DOWN && t <= NS_EVENT_RIGHT_MOUSE_DRAGGED) || (t >= NS_EVENT_OTHER_MOUSE_DOWN && t <= NS_EVENT_OTHER_MOUSE_DRAGGED)
+}
+
 @cfg(target_os = "macos")
 func pointerAt(state: &MacWindow, e: &Retained<NSEvent>, button: Option<MouseButton>) -> PointerEvent {
     let pt = NSView.convertPointFromWindow(&state.view, NSEvent.locationInWindow(e))
-    let isPen = NSEvent.subtype(e) == NS_EVENT_SUBTYPE_TABLET_POINT
+    let isPen = hasMouseSubtype(e) && NSEvent.subtype(e) == NS_EVENT_SUBTYPE_TABLET_POINT
     let pressure = if isPen {
         NSEvent.pressure(e)
     } else if state.buttons.get() != 0 {
