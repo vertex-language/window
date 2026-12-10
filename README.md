@@ -39,9 +39,14 @@ async func main() -> window.Result<()> {
 
 ## Installation
 
-```toml
-[dependencies]
-window = { git = "https://github.com/vertex-language/window" }
+```bash
+vertex add window --git https://github.com/vertex-language/window
+```
+
+That writes this line to your `vs.mod`:
+
+```
+require window git https://github.com/vertex-language/window
 ```
 
 ## The model
@@ -143,7 +148,18 @@ The `Host` can also resize the window, tick frames, request close, change the sy
 
 ## Examples
 
-Each example in [`examples/`](examples) is a small package. Run one with `vertex run` in its folder.
+Each folder in [`examples/`](examples) is a program (`package main`) that imports `window` from this checkout. From the repo root:
+
+```bash
+vertex run ./examples/hello
+vertex run ./examples/blocking
+vertex run ./examples/render
+vertex run ./examples/status
+vertex run ./examples/windows
+vertex run ./examples/dialogs
+```
+
+Or `cd examples/hello && vertex run`. `vertex build` builds the library and all six into `target/debug/`.
 
 | Example | Shows |
 | --- | --- |
@@ -172,4 +188,4 @@ Each example in [`examples/`](examples) is a small package. Run one with `vertex
 | Android | an NDK binding package | `ANativeWindow`, surface lost/recreated as `Suspended`/`Resumed` |
 | Web | wasm32 | a `<canvas>`, `requestAnimationFrame` for `nextFrame` |
 
-Each goes in `src/backend_<platform>.vs` behind `@cfg`, implementing the same internal `Backend` trait as `backend_macos.vs`; `backend_none.vs` covers platforms until then. Before the first non-Apple backend, `vs.mod` needs target-specific dependencies so other platforms don't fetch `objc`.
+Each goes in `backend_<platform>.vs` behind `@cfg`, implementing the same internal `Backend` trait as `backend_macos.vs`; `backend_none.vs` covers platforms until then. Before the first non-Apple backend, `vs.mod` needs target-specific dependencies so other platforms don't fetch `objc`.
