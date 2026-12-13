@@ -32,7 +32,7 @@ async func main() -> window.Result<()> {
 
 | Platform | Status |
 | --- | --- |
-| macOS | AppKit, over [`objc`](../objc) |
+| macOS | AppKit, over [`darwin`](https://github.com/vertex-language/darwin) |
 | Linux (Wayland, X11), Windows | planned; `Window.open` returns `ErrorKind.Unsupported` |
 | iOS, Android, Web | later |
 | Headless (`window/testing`) | everywhere |
@@ -194,8 +194,8 @@ Or `cd examples/hello && vertex run`. `vertex build` builds the library and all 
 | Linux: Wayland | a `wayland` binding package | `wl_surface.frame` for `nextFrame`, `text-input-v3` for IME |
 | Linux: X11 | an `x11`/`xcb` binding package | fallback when there's no Wayland compositor |
 | Windows | a `win32` binding package | DXGI/DWM frame pacing, TSF for IME |
-| iOS | `objc` (UIKit) | `CADisplayLink`, `Suspended`/`Resumed` lifecycle |
+| iOS | `darwin` (UIKit) | `CADisplayLink`, `Suspended`/`Resumed` lifecycle |
 | Android | an NDK binding package | `ANativeWindow`, surface lost/recreated as `Suspended`/`Resumed` |
 | Web | wasm32 | a `<canvas>`, `requestAnimationFrame` for `nextFrame` |
 
-Each goes in `backend_<platform>.vs` behind `@cfg`, implementing the same internal `Backend` trait as `backend_macos.vs`; `backend_none.vs` covers platforms until then. Before the first non-Apple backend, `vs.mod` needs target-specific dependencies so other platforms don't fetch `objc`.
+Each goes in `backend_<platform>.vs` behind `@cfg`, implementing the same internal `Backend` trait as `backend_macos.vs`; `backend_none.vs` covers platforms until then. Before the first non-Apple backend, `vs.mod` needs target-specific dependencies so other platforms don't fetch `darwin`.

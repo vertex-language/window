@@ -7,8 +7,9 @@ package main
 import "window"
 import { Window, WindowOptions, Event, Key, NamedKey } from "window"
 import { WindowHandle } from "window/raw"
-import { AutoreleasePool } from "objc"
-import { MTLDevice, MTLCommandQueue, MTLCommandBuffer, CAMetalDrawable, MTLClearColor } from "objc/metal"
+import { AutoreleasePool } from "darwin/objc"
+import { CAMetalDrawable } from "darwin/quartzcore"
+import { MTLDevice, MTLCommandQueue, MTLCommandBuffer, MTLClearColor } from "darwin/metal"
 import { Instant } from "time"
 
 async func main() -> window.Result<()> {
