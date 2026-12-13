@@ -39,6 +39,16 @@ async func main() -> window.Result<()> {
 
 ## Installation
 
+Install Vertex, if you haven't yet:
+
+```bash
+curl -fsSL https://vertex-language.github.io/install.sh | sh
+```
+
+On Windows, run `irm https://vertex-language.github.io/install.ps1 | iex` in PowerShell.
+
+Then add `window` to your module:
+
 ```bash
 vertex add window --git https://github.com/vertex-language/window
 ```
