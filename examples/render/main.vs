@@ -7,11 +7,15 @@ package main
 import "window"
 import { Window, WindowOptions, Event, Key, NamedKey } from "window"
 import { WindowHandle } from "window/raw"
+@cfg(target_os = "macos")
 import { AutoreleasePool } from "darwin/objc"
+@cfg(target_os = "macos")
 import { CAMetalDrawable } from "darwin/quartzcore"
+@cfg(target_os = "macos")
 import { MTLDevice, MTLCommandQueue, MTLCommandBuffer, MTLClearColor } from "darwin/metal"
 import { Instant } from "time"
 
+@cfg(target_os = "macos")
 async func main() -> window.Result<()> {
     let win = Window.open(WindowOptions.new().withTitle("Render")).await?
     let layer = match win.windowHandle() {
@@ -58,4 +62,9 @@ async func main() -> window.Result<()> {
             println("{frames} frames, {:.1} ms apart", frame.interval.asSecsF64() * 1000.0)
         }
     }
+}
+
+@cfg(not(target_os = "macos"))
+func main() {
+    eprintln("this example draws with Metal, on macOS")
 }

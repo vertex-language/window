@@ -26,12 +26,16 @@ import { Instant, Duration } from "time"
 import "task"
 import "time"
 import "thread"
+@cfg(target_os = "macos")
 import {
     AutoreleasePool, Retained, MainThread, Class, Sel, ClassBuilder, Block, allocInit, send0,
     sendPtr2, sendVoidPtrPtrBoolPtr,
 } from "darwin/objc"
+@cfg(target_os = "macos")
 import { CGPoint, CGSize, CGRect } from "darwin/coregraphics"
+@cfg(target_os = "macos")
 import { NSString, NSDate, NSURL, NSArray, NSRunLoop } from "darwin/foundation"
+@cfg(target_os = "macos")
 import {
     NSApplication, NSWindow, NSView, NSEvent, NSScreen, NSCursor, NSPasteboard, NSFilePanel,
     NSAlert, NSMenu, NSMenuItem, NS_WINDOW_STYLE_BORDERLESS, NS_WINDOW_STYLE_TITLED,
@@ -46,6 +50,7 @@ import {
     NS_MODAL_RESPONSE_OK, NS_ALERT_FIRST_BUTTON_RETURN, NS_ALERT_STYLE_WARNING,
     NS_ALERT_STYLE_INFORMATIONAL, NS_ALERT_STYLE_CRITICAL,
 } from "darwin/appkit"
+@cfg(target_os = "macos")
 import { CAMetalLayer, CADisplayLink } from "darwin/quartzcore"
 import { WindowHandle, DisplayHandle } from "./raw"
 
