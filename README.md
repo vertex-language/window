@@ -43,10 +43,14 @@ async func main() -> window.Result<()> {
 Install Vertex, if you haven't yet:
 
 ```bash
+# Linux and macOS
 curl -fsSL https://vertex-language.github.io/install.sh | sh
 ```
 
-Native Windows builds need a Vertex that links Windows programs, which isn't released yet.
+```powershell
+# Windows (PowerShell)
+irm https://vertex-language.github.io/install.ps1 | iex
+```
 
 Then add `window` to your module:
 
