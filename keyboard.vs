@@ -354,3 +354,107 @@ func codeForNamed(key: NamedKey) -> KeyCode {
         _ => KeyCode.Unidentified(0)
     }
 }
+
+// ---------------------------------------------------------------------------
+// For the backends
+// ---------------------------------------------------------------------------
+
+/// False for empty strings, control characters, and the private-use
+/// characters AppKit gives function keys (U+F700–U+F8FF): what the backends
+/// don't report as a key's text.
+func isPrintable(s: &string) -> bool {
+    match s.chars().next() {
+        Some(c) => {
+            let v = c as uint32
+            v >= 0x20 && v != 0x7F && !(v >= 0xF700 && v <= 0xF8FF)
+        }
+        None => false
+    }
+}
+
+func locationFor(code: KeyCode) -> KeyLocation {
+    match code {
+        KeyCode.ShiftLeft => KeyLocation.Left
+        KeyCode.ControlLeft => KeyLocation.Left
+        KeyCode.AltLeft => KeyLocation.Left
+        KeyCode.SuperLeft => KeyLocation.Left
+        KeyCode.ShiftRight => KeyLocation.Right
+        KeyCode.ControlRight => KeyLocation.Right
+        KeyCode.AltRight => KeyLocation.Right
+        KeyCode.SuperRight => KeyLocation.Right
+        KeyCode.Numpad0 => KeyLocation.Numpad
+        KeyCode.Numpad1 => KeyLocation.Numpad
+        KeyCode.Numpad2 => KeyLocation.Numpad
+        KeyCode.Numpad3 => KeyLocation.Numpad
+        KeyCode.Numpad4 => KeyLocation.Numpad
+        KeyCode.Numpad5 => KeyLocation.Numpad
+        KeyCode.Numpad6 => KeyLocation.Numpad
+        KeyCode.Numpad7 => KeyLocation.Numpad
+        KeyCode.Numpad8 => KeyLocation.Numpad
+        KeyCode.Numpad9 => KeyLocation.Numpad
+        KeyCode.NumpadAdd => KeyLocation.Numpad
+        KeyCode.NumpadSubtract => KeyLocation.Numpad
+        KeyCode.NumpadMultiply => KeyLocation.Numpad
+        KeyCode.NumpadDivide => KeyLocation.Numpad
+        KeyCode.NumpadDecimal => KeyLocation.Numpad
+        KeyCode.NumpadEnter => KeyLocation.Numpad
+        KeyCode.NumpadEqual => KeyLocation.Numpad
+        KeyCode.NumLock => KeyLocation.Numpad
+        _ => KeyLocation.Standard
+    }
+}
+
+/// The named key a physical key always produces, if it's not a character key.
+func namedFor(code: KeyCode) -> Option<NamedKey> {
+    match code {
+        KeyCode.Escape => Some(NamedKey.Escape)
+        KeyCode.Enter => Some(NamedKey.Enter)
+        KeyCode.NumpadEnter => Some(NamedKey.Enter)
+        KeyCode.Tab => Some(NamedKey.Tab)
+        KeyCode.Backspace => Some(NamedKey.Backspace)
+        KeyCode.Space => Some(NamedKey.Space)
+        KeyCode.Delete => Some(NamedKey.Delete)
+        KeyCode.Help => Some(NamedKey.Insert)
+        KeyCode.ArrowUp => Some(NamedKey.ArrowUp)
+        KeyCode.ArrowDown => Some(NamedKey.ArrowDown)
+        KeyCode.ArrowLeft => Some(NamedKey.ArrowLeft)
+        KeyCode.ArrowRight => Some(NamedKey.ArrowRight)
+        KeyCode.Home => Some(NamedKey.Home)
+        KeyCode.End => Some(NamedKey.End)
+        KeyCode.PageUp => Some(NamedKey.PageUp)
+        KeyCode.PageDown => Some(NamedKey.PageDown)
+        KeyCode.ShiftLeft => Some(NamedKey.Shift)
+        KeyCode.ShiftRight => Some(NamedKey.Shift)
+        KeyCode.ControlLeft => Some(NamedKey.Control)
+        KeyCode.ControlRight => Some(NamedKey.Control)
+        KeyCode.AltLeft => Some(NamedKey.Alt)
+        KeyCode.AltRight => Some(NamedKey.Alt)
+        KeyCode.SuperLeft => Some(NamedKey.Super)
+        KeyCode.SuperRight => Some(NamedKey.Super)
+        KeyCode.CapsLock => Some(NamedKey.CapsLock)
+        KeyCode.NumLock => Some(NamedKey.NumLock)
+        KeyCode.Fn => Some(NamedKey.Fn)
+        KeyCode.ContextMenu => Some(NamedKey.ContextMenu)
+        KeyCode.F1 => Some(NamedKey.F1)
+        KeyCode.F2 => Some(NamedKey.F2)
+        KeyCode.F3 => Some(NamedKey.F3)
+        KeyCode.F4 => Some(NamedKey.F4)
+        KeyCode.F5 => Some(NamedKey.F5)
+        KeyCode.F6 => Some(NamedKey.F6)
+        KeyCode.F7 => Some(NamedKey.F7)
+        KeyCode.F8 => Some(NamedKey.F8)
+        KeyCode.F9 => Some(NamedKey.F9)
+        KeyCode.F10 => Some(NamedKey.F10)
+        KeyCode.F11 => Some(NamedKey.F11)
+        KeyCode.F12 => Some(NamedKey.F12)
+        KeyCode.F13 => Some(NamedKey.F13)
+        KeyCode.F14 => Some(NamedKey.F14)
+        KeyCode.F15 => Some(NamedKey.F15)
+        KeyCode.F16 => Some(NamedKey.F16)
+        KeyCode.F17 => Some(NamedKey.F17)
+        KeyCode.F18 => Some(NamedKey.F18)
+        KeyCode.F19 => Some(NamedKey.F19)
+        KeyCode.F20 => Some(NamedKey.F20)
+        _ => None
+    }
+}

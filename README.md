@@ -33,7 +33,8 @@ async func main() -> window.Result<()> {
 | Platform | Status |
 | --- | --- |
 | macOS | AppKit, over [`darwin`](https://github.com/vertex-language/darwin) |
-| Linux (Wayland, X11), Windows | planned; `Window.open` returns `ErrorKind.Unsupported` |
+| Windows | Win32, over [`windows`](https://github.com/vertex-language/windows) |
+| Linux (Wayland, X11) | planned; `Window.open` returns `ErrorKind.Unsupported` |
 | iOS, Android, Web | later |
 | Headless (`window/testing`) | everywhere |
 
@@ -45,7 +46,7 @@ Install Vertex, if you haven't yet:
 curl -fsSL https://vertex-language.github.io/install.sh | sh
 ```
 
-On Windows, run it in [WSL](https://learn.microsoft.com/windows/wsl/install) for now: Vertex can't link programs on Windows yet.
+Native Windows builds need a Vertex that links Windows programs, which isn't released yet.
 
 Then add `window` to your module:
 
@@ -193,7 +194,7 @@ Or `cd examples/hello && vertex run`. `vertex build` builds the library and all 
 | --- | --- | --- |
 | Linux: Wayland | a `wayland` binding package | `wl_surface.frame` for `nextFrame`, `text-input-v3` for IME |
 | Linux: X11 | an `x11`/`xcb` binding package | fallback when there's no Wayland compositor |
-| Windows | [`windows`](https://github.com/vertex-language/windows) | in progress: DXGI/DWM frame pacing, TSF for IME |
+| Windows: the rest | [`windows`](https://github.com/vertex-language/windows) | DXGI/DWM frame pacing (frames are timed by the refresh rate for now), TSF for IME, dropped files, window icons, exclusive fullscreen |
 | iOS | `darwin` (UIKit) | `CADisplayLink`, `Suspended`/`Resumed` lifecycle |
 | Android | an NDK binding package | `ANativeWindow`, surface lost/recreated as `Suspended`/`Resumed` |
 | Web | wasm32 | a `<canvas>`, `requestAnimationFrame` for `nextFrame` |
