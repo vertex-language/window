@@ -55,13 +55,15 @@ irm https://vertex-language.github.io/install.ps1 | iex
 Then add `window` to your module:
 
 ```bash
-vertex add window --git https://github.com/vertex-language/window
+vertex add window
 ```
 
-That writes this line to your `vs.mod`:
+That adds this entry to your `vs.mod`:
 
-```
-require window git https://github.com/vertex-language/window
+```pkl
+deps {
+    window = "*"
+}
 ```
 
 ## The model
@@ -203,4 +205,4 @@ Or `cd examples/hello && vertex run`. `vertex build` builds the library and all 
 | Android | an NDK binding package | `ANativeWindow`, surface lost/recreated as `Suspended`/`Resumed` |
 | Web | wasm32 | a `<canvas>`, `requestAnimationFrame` for `nextFrame` |
 
-Each goes in `backend_<platform>.vs` behind `@cfg`, implementing the same internal `Backend` trait as `backend_macos.vs`; `backend_none.vs` covers platforms until then. Its binding package goes in `vs.mod` behind the same `@cfg` (`@cfg(target_os = "windows") require windows git …`), so each platform fetches only its own, and the files importing it carry that `@cfg` too.
+Each goes in `backend_<platform>.vs` behind `@cfg`, implementing the same internal `Backend` trait as `backend_macos.vs`; `backend_none.vs` covers platforms until then. Its binding package goes in `vs.mod` under a `target` block (`target { windows { deps { windows = "*" } } }`), so each platform fetches only its own, and the files importing it carry that `@cfg` too.
